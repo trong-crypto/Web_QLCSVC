@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh sách tòa nhà</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="navbar">
+    <div class="logo">Quản lý Cơ sở vật chất</div>
+    <div class="nav-links">
+        <a href="/user/dashboard">Dashboard</a>
+        <a href="/user/reports">Lịch sử báo hỏng</a>
+        <a href="/user/bookings">Lịch sử đặt phòng</a>
+        <span>Xin chào, <strong th:text="${#authentication.name}"></strong></span>
+        <form th:action="@{/logout}" method="post" style="display: inline;">
+            <button type="submit" class="btn-logout">Đăng xuất</button>
+        </form>
+    </div>
+</div>
+<div class="container">
+    <div class="card">
+        <h2>Danh sách tòa nhà</h2>
+        <div class="building-grid">
+            <div th:each="b : ${buildings}" class="building-card">
+                <h3 th:text="${b.name}"></h3>
+                <p>Mã: <span th:text="${b.code}"></span></p>
+                <p th:if="${b.address}" th:text="${b.address}"></p>
+                <a th:href="@{/user/buildings/{id}/floors(id=${b.id})}" class="btn">Xem chi tiết</a>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản lý tầng</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="navbar">
+    <div class="logo">Quản lý CSVC - Admin</div>
+    <div class="nav-links">
+        <a href="/admin/dashboard">Quay lại</a>
+        <form th:action="@{/logout}" method="post" style="display: inline;">
+            <button type="submit" class="btn-logout">Đăng xuất</button>
+        </form>
+    </div>
+</div>
+<div class="container">
+    <div class="card">
+        <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+        <h2>Danh sách tầng</h2>
+        <a href="/admin/floors/add" class="btn">Thêm tầng</a>
+        <table>
+            <thead><tr><th>ID</th><th>Tên</th><th>Số tầng</th><th>Tòa nhà</th><th>Thao tác</th></tr></thead>
+            <tbody>
+            <tr th:each="f : ${floors}">
+                <td th:text="${f.id}"></td>
+                <td th:text="${f.name}"></td>
+                <td th:text="${f.floorNumber}"></td>
+                <td th:text="${f.building != null ? f.building.name : ''}"></td>
+                <td>
+                    <a th:href="@{/admin/floors/edit/{id}(id=${f.id})}" class="btn btn-small">Sửa</a>
+                    <a th:href="@{/admin/floors/delete/{id}(id=${f.id})}" class="btn btn-small btn-danger">Xóa</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

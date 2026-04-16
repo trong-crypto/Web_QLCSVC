@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Thêm/Sửa thiết bị</title><link rel="stylesheet" href="/css/style.css"></head>
+<body>
+<div class="navbar">
+    <div class="logo">Quản lý CSVC - Admin</div>
+    <div class="nav-links">
+        <a href="/admin/devices">Quay lại</a>
+        <form th:action="@{/logout}" method="post" style="display: inline;">
+            <button type="submit" class="btn-logout">Đăng xuất</button>
+        </form>
+    </div>
+</div>
+<div class="container">
+    <div class="card" style="max-width:600px;margin:0 auto">
+        <h2 th:text="${device.id == null ? 'Thêm thiết bị' : 'Cập nhật thiết bị'}"></h2>
+        <form method="post" th:action="@{/admin/devices/save}" th:object="${device}">
+            <input type="hidden" th:field="*{id}"/>
+            <select th:field="*{room.id}" required>
+                <option value="">-- Chọn phòng --</option>
+                <option th:each="r : ${rooms}" th:value="${r.id}" th:text="${r.floor.building.name + ' - ' + r.floor.name + ' - ' + r.roomCode}"></option>
+            </select>
+            <input type="text" th:field="*{name}" placeholder="Tên thiết bị" required/>
+            <button type="submit">Lưu</button>
+        </form>
+    </div>
+</div>
+</body>
+</html>

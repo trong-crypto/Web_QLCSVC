@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Báo hỏng thiết bị</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="navbar">
+    <div class="logo">Quản lý Cơ sở vật chất</div>
+    <div class="nav-links">
+        <a href="/user/dashboard">Dashboard</a>
+        <a href="/user/reports">Lịch sử báo hỏng</a>
+        <a href="/user/bookings">Lịch sử đặt phòng</a>
+        <span>Xin chào, <strong th:text="${#authentication.name}"></strong></span>
+        <form th:action="@{/logout}" method="post" style="display: inline;">
+            <button type="submit" class="btn-logout">Đăng xuất</button>
+        </form>
+    </div>
+</div>
+<div class="container">
+    <div class="card" style="max-width: 600px; margin: 0 auto;">
+        <h2>Báo hỏng thiết bị</h2>
+        <p>Thiết bị: <strong th:text="${device.name}"></strong></p>
+        <form method="post" th:action="@{/user/devices/report}">
+            <input type="hidden" name="deviceId" th:value="${device.id}"/>
+            <textarea name="description" rows="5" placeholder="Mô tả tình trạng hỏng hóc..." required style="width: 100%; margin-bottom: 1rem;"></textarea>
+            <button type="submit" style="width: 100%;">Gửi báo cáo</button>
+        </form>
+        <div style="margin-top: 1rem; text-align: center;">
+            <a th:href="@{/user/rooms/{id}/devices(id=${device.room.id})}" class="btn" style="text-decoration: none; display: inline-block;">Hủy bỏ</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

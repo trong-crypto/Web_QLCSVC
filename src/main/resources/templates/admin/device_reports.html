@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản lý báo hỏng</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .form-row { display: none; }
+        .update-form { background: #f8fafc; padding: 1rem; border-radius: 12px; margin-top: 0.5rem; }
+    </style>
+</head>
+<body>
+<div class="navbar">
+    <div class="logo">Quản lý CSVC - Admin</div>
+    <div class="nav-links">
+        <a href="/admin/dashboard">Dashboard</a>
+        <a href="/admin/buildings">Tòa nhà</a>
+        <a href="/admin/floors">Tầng</a>
+        <a href="/admin/rooms">Phòng</a>
+        <a href="/admin/devices">Thiết bị</a>
+        <a href="/admin/users">Người dùng</a>
+        <a href="/admin/device-reports">Báo hỏng</a>
+        <a href="/admin/bookings">Đặt phòng</a>
+        <form method="post" th:action="@{/logout}" style="display: inline;">
+            <button type="submit" class="btn-logout">Đăng xuất</button>
+        </form>
+    </div>
+</div>
+<div class="container">
+    <div class="card">
+        <h2>Danh sách báo hỏng</h2>
+        <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+        <table>
+            <thead>
+            <tr><th>ID</th><th>Thiết bị</th><th>Vị trí</th><th>Mô tả</th><th>Người gửi</th><th>Trạng thái báo cáo</th><th>Hành động</th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="r : ${reports}">
+                <td th:text="${r.id}"></td>
+                <td th:text="${r.device.name}"></td>
+                <td th:text="${r.device.room.floor.building.name + ' - ' + r.device.room.floor.name + ' - ' + r.device.room.roomCode}"></td>
+                <td th:text="${r.description}"></td>
+                <td th:text="${r.user.fullName}"></td>
+                <td th:text="${r.status}"></td>
+                <td>
+                    <button class="btn btn-small update-btn" th:attr="data-id=${r.id}">Cập nhật</button>
+                </td>
+            </tr>
+            <!-- Dòng form ẩn -->
+            <tr th:each="r : ${reports}" th:attr="data-id=${r.id}" class="form-row">
+                <td colspan="7">
+                    <div class="update-form">
+                        <form method="post" th:action="@{/admin/device-reports/{id}/update(id=${r.id})}">
+                            <textarea name="adminNote" placeholder="Ghi chú admin (tùy chọn)" rows="2" style="width:100%; margin-bottom:8px;"></textarea>
+                            <select name="newDeviceStatus" required>
+                                <option value="">-- Chọn trạng thái thiết bị --</option>
+                                <option value="BROKEN">Đang hỏng</option>
+                                <option value="AVAILABLE">Sẵn sàng</option>
+                            </select>
+                            <button type="submit" class="btn btn-small">Xác nhận</button>
+                            <button type="button" class="btn btn-small cancel-btn">Hủy</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+<script>
+    document.querySelectorAll('.update-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const id = this.getAttribute('data-id');
+            const formRow = document.querySelector(`.form-row[data-id="${id}"]`);
+            if (formRow) {
+                document.querySelectorAll('.form-row').forEach(row => {
+                    if (row !== formRow) row.style.display = 'none';
+                });
+                formRow.style.display = formRow.style.display === 'none' ? 'table-row' : 'none';
+            }
+        });
+    });
+    document.querySelectorAll('.cancel-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const formRow = this.closest('.form-row');
+            if (formRow) formRow.style.display = 'none';
+        });
+    });
+</script>
+</body>
+</html>

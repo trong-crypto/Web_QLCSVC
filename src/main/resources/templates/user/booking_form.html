@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Đặt phòng</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="navbar">
+    <div class="logo">Quản lý Cơ sở vật chất</div>
+    <div class="nav-links">
+        <a href="/user/dashboard">Dashboard</a>
+        <a href="/user/reports">Lịch sử báo hỏng</a>
+        <a href="/user/bookings">Lịch sử đặt phòng</a>
+        <span>Xin chào, <strong th:text="${#authentication.name}"></strong></span>
+        <form th:action="@{/logout}" method="post" style="display: inline;">
+            <button type="submit" class="btn-logout">Đăng xuất</button>
+        </form>
+    </div>
+</div>
+<div class="container">
+    <div class="card" style="max-width: 600px; margin: 0 auto;">
+        <h2>Đặt phòng</h2>
+        <p th:if="${error}" class="alert alert-error" th:text="${error}"></p>
+        <form method="post" th:action="@{/user/rooms/book}">
+            <input type="hidden" name="roomId" th:value="${roomId}"/>
+            <textarea name="purpose" rows="3" placeholder="Mục đích sử dụng" required></textarea>
+            <label>Thời gian bắt đầu:</label>
+            <input type="datetime-local" name="startTime" required/>
+            <label>Thời gian kết thúc:</label>
+            <input type="datetime-local" name="endTime" required/>
+            <button type="submit">Gửi yêu cầu</button>
+        </form>
+        <a th:href="@{/user/floors/{floorId}/rooms(floorId=${floorId})}" class="btn">Hủy bỏ</a>
+    </div>
+</div>
+</body>
+</html>

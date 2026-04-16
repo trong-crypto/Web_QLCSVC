@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh sách thiết bị</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="navbar">
+    <div class="logo">Quản lý Cơ sở vật chất</div>
+    <div class="nav-links">
+        <a href="/user/dashboard">Dashboard</a>
+        <a href="/user/reports">Lịch sử báo hỏng</a>
+        <a href="/user/bookings">Lịch sử đặt phòng</a>
+        <span>Xin chào, <strong th:text="${#authentication.name}"></strong></span>
+        <form th:action="@{/logout}" method="post" style="display: inline;">
+            <button type="submit" class="btn-logout">Đăng xuất</button>
+        </form>
+    </div>
+</div>
+<div class="container">
+    <div class="card">
+        <h2>Danh sách thiết bị trong phòng</h2>
+        <div class="device-grid">
+            <div th:each="d : ${devices}" class="device-card">
+                <h3 th:text="${d.name}"></h3>
+                <p>Trạng thái:
+                    <span th:class="${d.status.name() == 'AVAILABLE' ? 'status-available' : (d.status.name() == 'PENDING_REPAIR' ? 'status-pending' : 'status-broken')}"
+                          th:text="${d.status}"></span>
+                </p>
+                <a th:if="${d.status.name() != 'BROKEN'}" th:href="@{/user/devices/{id}/report(id=${d.id})}" class="btn btn-small">Báo hỏng</a>
+            </div>
+        </div>
+        <a th:href="@{/user/floors/{floorId}/rooms(floorId=${room.floor.id})}" class="btn">Quay lại</a>
+    </div>
+</div>
+</body>
+</html>

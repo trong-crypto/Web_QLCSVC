@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Quản lý tòa nhà</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="navbar">
+    <div class="logo">Quản lý CSVC - Admin</div>
+    <div class="nav-links">
+      <a href="/admin/dashboard">Dashboard</a>
+      <form th:action="@{/logout}" method="post" style="display: inline;">
+        <button type="submit" class="btn-logout">Đăng xuất</button>
+      </form>
+    </div>
+</div>
+<div class="container">
+  <div class="card">
+    <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+    <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+    <h2>Danh sách tòa nhà</h2>
+    <a href="/admin/buildings/add" class="btn">Thêm tòa nhà</a>
+    <table>
+      <thead>
+      <tr><th>ID</th><th>Tên</th><th>Mã</th><th>Địa chỉ</th><th>Thao tác</th></tr>
+      </thead>
+      <tbody>
+      <tr th:each="b : ${buildings}">
+        <td th:text="${b.id}"></td>
+        <td th:text="${b.name}"></td>
+        <td th:text="${b.code}"></td>
+        <td th:text="${b.address}"></td>
+        <td>
+          <a th:href="@{/admin/buildings/edit/{id}(id=${b.id})}" class="btn btn-small">Sửa</a>
+          <a th:href="@{/admin/buildings/delete/{id}(id=${b.id})}" class="btn btn-small btn-danger" onclick="return confirm('Xóa?')">Xóa</a>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</body>
+</html>

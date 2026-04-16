@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản lý phòng</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="navbar">
+    <div class="logo">Quản lý CSVC - Admin</div>
+    <div class="nav-links">
+        <a href="/admin/dashboard">Dashboard</a>
+        <a href="/admin/buildings">Tòa nhà</a>
+        <a href="/admin/floors">Tầng</a>
+        <a href="/admin/rooms">Phòng</a>
+        <a href="/admin/devices">Thiết bị</a>
+        <a href="/admin/users">Người dùng</a>
+        <a href="/admin/device-reports">Báo hỏng</a>
+        <a href="/admin/bookings">Đặt phòng</a>
+        <form method="post" th:action="@{/logout}" style="display: inline;">
+            <button type="submit" class="btn-logout">Đăng xuất</button>
+        </form>
+    </div>
+</div>
+<div class="container">
+    <div class="card">
+        <h2>Danh sách phòng</h2>
+        <a href="/admin/rooms/add" class="btn">Thêm phòng</a>
+        <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+        <table>
+            <thead>
+            <tr><th>ID</th><th>Mã phòng</th><th>Tên phòng</th><th>Sức chứa</th><th>Trạng thái</th><th>Tầng</th><th>Tòa nhà</th><th>Thao tác</th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="r : ${rooms}">
+                <td th:text="${r.id}"></td>
+                <td th:text="${r.roomCode}"></td>
+                <td th:text="${r.name}"></td>
+                <td th:text="${r.capacity}"></td>
+                <td th:text="${r.status}"></td>
+                <td>
+                    <span th:if="${r.floor != null}" th:text="${r.floor.name != null ? r.floor.name : 'Tầng ' + r.floor.floorNumber}">N/A</span>
+                    <span th:if="${r.floor == null}">Không có tầng</span>
+                </td>
+                <td>
+                    <span th:if="${r.floor != null and r.floor.building != null}" th:text="${r.floor.building.name}">N/A</span>
+                    <span th:if="${r.floor == null or r.floor.building == null}">Không có tòa nhà</span>
+                </td>
+                <td>
+                    <a th:href="@{/admin/rooms/edit/{id}(id=${r.id})}" class="btn btn-small">Sửa</a>
+                    <a th:href="@{/admin/rooms/delete/{id}(id=${r.id})}" class="btn btn-small btn-danger" onclick="return confirm('Xóa phòng này?')">Xóa</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

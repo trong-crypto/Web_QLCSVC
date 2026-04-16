@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Quản lý thiết bị</title><link rel="stylesheet" href="/css/style.css"></head>
+<body>
+<div class="navbar">
+    <div class="logo">Quản lý CSVC - Admin</div>
+    <div class="nav-links">
+        <a href="/admin/dashboard">Quay lại</a>
+        <form th:action="@{/logout}" method="post" style="display: inline;">
+            <button type="submit" class="btn-logout">Đăng xuất</button>
+        </form>
+    </div>
+</div>
+<div class="container">
+    <div class="card">
+        <h2>Danh sách thiết bị</h2>
+        <a href="/admin/devices/add" class="btn">Thêm thiết bị</a>
+        <table>
+            <thead><tr><th>ID</th><th>Tên</th><th>Trạng thái</th><th>Phòng</th><th>Thao tác</th></tr></thead>
+            <tbody>
+            <tr th:each="d : ${devices}">
+                <td th:text="${d.id}"></td>
+                <td th:text="${d.name}"></td>
+                <td th:text="${d.status}"></td>
+                <td th:text="${d.room != null ? d.room.roomCode : ''}"></td>
+                <td>
+                    <a th:href="@{/admin/devices/edit/{id}(id=${d.id})}" class="btn btn-small">Sửa</a>
+                    <a th:href="@{/admin/devices/delete/{id}(id=${d.id})}" class="btn btn-small btn-danger">Xóa</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

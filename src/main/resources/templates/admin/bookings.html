@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Duyệt đặt phòng</title><link rel="stylesheet" href="/css/style.css"></head>
+<body>
+<div class="navbar">
+    <div class="logo">Quản lý CSVC - Admin</div>
+    <div class="nav-links">
+      <a href="/admin/dashboard">Quay lại</a>
+      <form th:action="@{/logout}" method="post" style="display: inline;">
+        <button type="submit" class="btn-logout">Đăng xuất</button>
+      </form>
+    </div>
+</div>
+<div class="container">
+  <div class="card">
+    <h2>Yêu cầu đặt phòng chờ duyệt</h2>
+    <table>
+      <thead><tr><th>Phòng</th><th>Người đặt</th><th>Thời gian bắt đầu</th><th>Kết thúc</th><th>Trạng thái</th><th>Hành động</th></tr></thead>
+      <tbody>
+      <tr th:each="b : ${bookings}">
+        <td th:text="${b.room.roomCode}"></td>
+        <td th:text="${b.user.fullName}"></td>
+        <td th:text="${b.startTime}"></td>
+        <td th:text="${b.endTime}"></td>
+        <td th:text="${b.status}"></td>
+        <td>
+          <form method="post" th:action="@{/admin/bookings/{id}/update(id=${b.id})}">
+            <select name="status">
+              <option value="APPROVED">Duyệt</option>
+              <option value="REJECTED">Từ chối</option>
+            </select>
+            <input type="text" name="rejectionReason" placeholder="Lý do từ chối (nếu có)"/>
+            <button type="submit" class="btn btn-small">Cập nhật</button>
+          </form>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</body>
+</html>

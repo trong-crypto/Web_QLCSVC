@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="navbar">
+    <div class="logo">Quản lý CSVC - Admin</div>
+    <div class="nav-links">
+        <a href="/admin/dashboard">Dashboard</a>
+        <a href="/admin/buildings">Tòa nhà</a>
+        <a href="/admin/floors">Tầng</a>
+        <a href="/admin/rooms">Phòng</a>
+        <a href="/admin/devices">Thiết bị</a>
+        <a href="/admin/users">Người dùng</a>
+        <a href="/admin/device-reports">Báo hỏng</a>
+        <a href="/admin/bookings">Đặt phòng</a>
+        <!-- Form logout chuẩn POST -->
+        <form method="post" th:action="@{/logout}" style="display: inline;">
+            <button type="submit" class="btn-logout">Đăng xuất</button>
+        </form>
+    </div>
+</div>
+<div class="container">
+    <div class="card">
+        <h2>Dashboard tổng quan</h2>
+        <div class="stats-grid" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 1rem;">
+            <div class="stat-card">
+                <h3>Tổng tài sản</h3>
+                <p class="stat-number" th:text="${totalAssets}">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Số phòng sẵn sàng</h3>
+                <p class="stat-number" th:text="${availableRooms}">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Số phòng bảo trì</h3>
+                <p class="stat-number" th:text="${maintenanceRooms}">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Số phòng đang sử dụng</h3>
+                <p class="stat-number" th:text="${inUseRooms}">0</p>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

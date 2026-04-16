@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Thêm / Sửa tòa nhà</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="navbar">
+    <div class="logo">Quản lý CSVC - Admin</div>
+    <div class="nav-links">
+        <a href="/admin/buildings">Quay lại</a>
+        <form th:action="@{/logout}" method="post" style="display: inline;">
+            <button type="submit" class="btn-logout">Đăng xuất</button>
+        </form>
+    </div>
+</div>
+<div class="container">
+    <div class="card" style="max-width: 600px; margin: 0 auto;">
+        <h2 th:text="${building.id == null ? 'Thêm tòa nhà' : 'Cập nhật tòa nhà'}"></h2>
+        <form method="post" th:action="@{/admin/buildings/save}" th:object="${building}">
+            <input type="hidden" th:field="*{id}"/>
+            <input type="text" th:field="*{name}" placeholder="Tên tòa nhà" required/>
+            <input type="text" th:field="*{code}" placeholder="Mã tòa nhà" required/>
+            <input type="text" th:field="*{address}" placeholder="Địa chỉ"/>
+            <button type="submit">Lưu</button>
+        </form>
+    </div>
+</div>
+</body>
+</html>

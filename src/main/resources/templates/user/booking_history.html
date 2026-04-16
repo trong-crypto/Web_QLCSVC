@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lịch sử đặt phòng</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="navbar">
+    <div class="logo">Quản lý Cơ sở vật chất</div>
+    <div class="nav-links">
+        <a href="/user/dashboard">Dashboard</a>
+        <a href="/user/reports">Lịch sử báo hỏng</a>
+        <a href="/user/bookings">Lịch sử đặt phòng</a>
+        <span>Xin chào, <strong th:text="${#authentication.name}"></strong></span>
+        <form th:action="@{/logout}" method="post" style="display: inline;">
+            <button type="submit" class="btn-logout">Đăng xuất</button>
+        </form>
+    </div>
+</div>
+<div class="container">
+    <div class="card">
+        <h2>Lịch sử đặt phòng</h2>
+        <table>
+            <thead>
+            <tr><th>Phòng</th><th>Thời gian bắt đầu</th><th>Kết thúc</th><th>Mục đích</th><th>Trạng thái</th><th>Thao tác</th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="b : ${bookings}">
+                <td th:text="${b.room.roomCode}"></td>
+                <td th:text="${b.startTime}"></td>
+                <td th:text="${b.endTime}"></td>
+                <td th:text="${b.purpose}"></td>
+                <td th:text="${b.status}"></td>
+                <td>
+                    <form th:if="${b.status.name() == 'PENDING'}" method="post" th:action="@{/user/bookings/{id}/cancel(id=${b.id})}">
+                        <button type="submit" class="btn btn-small btn-danger">Hủy yêu cầu</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <a href="/user/dashboard" class="btn">Quay lại</a>
+    </div>
+</div>
+</body>
+</html>
